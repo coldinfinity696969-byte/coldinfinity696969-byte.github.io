@@ -19,7 +19,7 @@ const SITES = [
   { key: 'w-phyto',   slug: 'phyto',   name: 'PhytoClone',      meta: 'Клиент / лаборатория растений',     path: 'phytoclone' },
   { key: 'w-kovriki', slug: 'kovriki', name: '3D-коврики',      meta: 'Демо для клиента / Three.js',       path: 'kovriki-3d' },
   { key: 'w-steklo',  slug: 'steklo',  name: 'СтеклА',          meta: 'Клиент / стекло, Новосибирск',      path: 'steklo' },
-  { key: 'w-snyato',  slug: 'snyato',  name: 'СНЯТО',           meta: 'Свой проект / AI-фото',             path: 'snyato' },
+  { key: 'w-gastro',  slug: 'gastro',  name: 'Гастротека',      meta: 'Концепт / гастробуфет, Омск',       path: 'gastroteka' },
   { key: 'w-taro',    slug: 'taro',    name: 'NOCTARO',         meta: 'Свой проект / таро-расклады',       path: 'taro' },
   { key: 'w-sayty',   slug: 'sayty',   name: 'Сайты через ИИ',  meta: 'Свой проект / лендинг курса',       path: 'sayty' },
   { key: 'w-zapis',   slug: 'zapis',   name: 'Запись ИИ',        meta: 'Демо продукта / AI-администратор',  path: 'zapis-ai' },
