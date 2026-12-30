@@ -20,22 +20,99 @@ const requestView=new URLSearchParams(location.search).get('view');
 const queryView=requestView==='channel'?'featured':requestView==='concept'?'brand':requestView;
 const fromFilter=['featured','brand','music','all'].includes(queryView)?queryView:null;
 
+const projectSets={
+ "featured": [
+  "black-horse",
+  "sos",
+  "agro-master",
+  "bad-timur",
+  "elmars",
+  "buds"
+ ],
+ "brand": [
+  "sos",
+  "agro-master",
+  "buds",
+  "jacto",
+  "eternel",
+  "gs"
+ ],
+ "music": [
+  "black-horse",
+  "elmars",
+  "1213"
+ ],
+ "all": [
+  "black-horse",
+  "sos",
+  "agro-master",
+  "bad-timur",
+  "elmars",
+  "buds",
+  "1213",
+  "jacto",
+  "eternel",
+  "gs"
+ ]
+};
+const projectCards={
+ "black-horse": [
+  "Black Horse",
+  "mirror.webp"
+ ],
+ "sos": [
+  "Школа SOS",
+  "sos-night.webp"
+ ],
+ "agro-master": [
+  "Агро-Мастер",
+  "snow.webp"
+ ],
+ "bad-timur": [
+  "BAD.TIMUR",
+  "scan.webp"
+ ],
+ "elmars": [
+  "ElmarS",
+  "elm-face.webp"
+ ],
+ "buds": [
+  "Redmi Buds 6 Play",
+  "buds-stereo.webp"
+ ],
+ "1213": [
+  "Клип для 1213",
+  "courtyard.webp"
+ ],
+ "jacto": [
+  "JACTO",
+  "mini.webp"
+ ],
+ "eternel": [
+  "ÉTERNEL",
+  "et-main.webp"
+ ],
+ "gs": [
+  "Гаяне",
+  "gs.webp"
+ ]
+};
 if(fromFilter&&body.dataset.resume&&!inCV){
  const slug=body.className.match(/(?:^|\s)p-([a-z0-9-]+)/)?.[1];
  const next=one('.upnext');
- if(next?.dataset.view&&fromFilter==='all'){
-  const dest=new URL(next.href);dest.searchParams.set('view','all');next.href=dest.href;
- }else if(next&&next.dataset.view===fromFilter){
-
-  next.setAttribute('href','../cases/'+next.dataset.related+'.html?view='+fromFilter);
-  next.className='upnext up-'+next.dataset.related;
-  one('strong',next).textContent=next.dataset.name;
-  one('.tag',next).textContent=fromFilter==='featured'?'Дальше в избранном':'Дальше в подборке';
-  one('img',next).src='../assets/img/'+next.dataset.pic+'.webp';
- }
- if(slug&&next?.dataset.view)for(const a of all('a.back')){
-  a.href='../index.html?view='+fromFilter+'#work-'+slug;
-  a.lastChild.textContent=fromFilter==='all'?'Все работы':fromFilter==='featured'?'К избранному':'К подборке';
+ if(next?.dataset.view&&projectCards[slug]){
+  const view=projectSets[fromFilter].includes(slug)?fromFilter:'all';
+  const sequence=projectSets[view],after=sequence[(sequence.indexOf(slug)+1)%sequence.length];
+  const [title,cover]=projectCards[after];
+  next.setAttribute('href','../cases/'+after+'.html?view='+view);
+  next.className='upnext up-'+after;
+  one('strong',next).textContent=title;
+  one('.tag',next).textContent=view==='featured'?'Дальше в избранном':view==='all'?'Следующая работа':'Дальше в подборке';
+  one('img',next).src='../assets/img/'+cover;
+  for(const a of all('a.back')){
+   a.href='../index.html?view='+view+'#work-'+slug;
+   a.lastChild.textContent=view==='all'?'Все работы':view==='featured'?'К избранному':'К подборке';
+  }
  }
 }
 if(cvPage||inCV){
@@ -138,7 +215,7 @@ if(preview){
    cues.forEach((c,j)=>c.setAttribute('aria-pressed',String(n===j)));
    entry.dataset.cue=String(n);
   }
-  const elapsed=t-marks[n],span=(marks[n+1]||preview.duration||19)-marks[n];
+  const elapsed=t-marks[n],span=(marks[n+1]||preview.duration||13.25)-marks[n];
   cues[n].style.setProperty('--pct',String(Math.max(0,Math.min(1,elapsed/span))));
  }
  function update(){
@@ -209,7 +286,7 @@ if(catalog){
  const work=one('#work'),genres=one('.genres'),selector=all('.genre'),list=all('.piece',catalog);
  const summary=one('#tally'),end=one('.catalog-end'),keys=selector.map(b=>b.dataset.filter);
  const collections=new Map([['all',list]]);
- for(const key of keys)if(key!=='all')collections.set(key,list.filter(n=>n.dataset.kind===key));
+ for(const key of keys)if(key!=='all')collections.set(key,list.filter(n=>projectSets[key].includes(n.id.slice(5))));
 
  const target=()=>list.find(n=>'#'+n.id===location.hash);
  function choose(key,save=false){
@@ -437,8 +514,9 @@ function installBrief(){
   if(option)option.textContent=names[slug];
  }
  const prompts={
-   project:'Продукт, зрители и дата запуска. Можно просто прислать ссылку.',
-   shoot:'Что важно показать покупателю? Есть ли съёмки? Когда нужен выпуск?',
+   project:'Что хотите показать, кому и к какой дате? Можно прислать ссылку.',
+   tour:'Что за объект? Есть ли план, эскизы или рендеры? Кому покажете видео?',
+   shoot:'Какую технику снимаем, где она находится и что важно показать?',
    series:'Кто ваши зрители? О чём хочется говорить с ними и как часто?',
    ads:'Что рекламируем, где выйдет ролик и к какой дате он нужен?',
    clip:'Какой трек, в чём идея клипа и когда релиз?'
@@ -878,7 +956,7 @@ function showFilm(a){
   if(place){
    const dest=new URL(place,document.baseURI);
    if(cv)dest.searchParams.set('from','resume');
-   else if(sourceTag&&card)dest.searchParams.set('view',sourceTag==='all'?'all':card.dataset.kind);
+   else if(sourceTag&&card)dest.searchParams.set('view',projectSets[sourceTag]?.includes(card.id.slice(5))?sourceTag:'all');
    const more=document.createElement('a');
    more.href=dest.href;more.textContent='К кейсу';more.className='after-film';
    more.append(one('.topbar .i-go').cloneNode(true));

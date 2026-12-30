@@ -1409,17 +1409,17 @@ a:active,button:active{transition:none}
 /* Align the bottle to its optical centre across large monitors and narrow screens. */
 @media(min-width:701px){
  .lead.perfume .art :is(img,.take){width:auto;max-width:none;right:28%;height:97%;top:3%;transform:translateX(28%);object-fit:contain;mask-image:linear-gradient(to right,transparent,#000 15% 91%,transparent)}
- .intro[data-cue="2"] .cinema :is(video,.intro-still){object-position:77% center}
- .intro:is([data-cue="2"],[data-cue="1"]) .cinema:before{
+ .intro[data-cue="3"] .cinema :is(video,.intro-still){object-position:77% center}
+ .intro:is([data-cue="3"],[data-cue="2"]) .cinema:before{
    content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(180deg,rgba(0,0,0,.54),transparent 16%),linear-gradient(90deg,rgba(9,10,10,.63) 22%,rgba(9,10,10,.25) 44%,transparent 60%);pointer-events:none
  }
 }
 @media(min-width:701px) and (max-aspect-ratio:6/5){
- .intro[data-cue="2"] .cinema :is(video,.intro-still){object-position:97% 50%}
+ .intro[data-cue="3"] .cinema :is(video,.intro-still){object-position:97% 50%}
 }
 @media(max-width:700px){
  .lead.perfume .art :is(img,.take){top:7%;height:93%;object-position:99% center}
- .intro:is([data-cue="2"],[data-cue="1"]) .cinema:before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(180deg,rgba(0,0,0,.57),transparent 28%);pointer-events:none}
+ .intro:is([data-cue="3"],[data-cue="2"]) .cinema:before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(180deg,rgba(0,0,0,.57),transparent 28%);pointer-events:none}
 }
 @media(max-width:500px){
  .topbar:not(.solid,.expanded){background:linear-gradient(180deg,#0b0c0cbf 0%,#0b0c0c36 72%,transparent)}
@@ -1427,10 +1427,10 @@ a:active,button:active{transition:none}
 
 
 @media(max-width:700px){
- .intro[data-cue="2"] .cinema :is(video,.intro-still){top:9%;height:91%;object-position:50% 16%;mask-image:linear-gradient(to bottom,transparent 0%,#000 13%)}
+ .intro[data-cue="3"] .cinema :is(video,.intro-still){top:9%;height:91%;object-position:50% 16%;mask-image:linear-gradient(to bottom,transparent 0%,#000 13%)}
 }
 @media(min-width:701px) and (min-aspect-ratio:19/10){
- .intro[data-cue="2"] .cinema :is(video,.intro-still){object-position:77% 22%}
+ .intro[data-cue="3"] .cinema :is(video,.intro-still){object-position:77% 22%}
 }
 
 
@@ -1439,7 +1439,7 @@ a:active,button:active{transition:none}
  .topbar .burger{margin-right:0;flex:none}
 }
 @media(min-width:701px) and (max-aspect-ratio:6/5){
- .intro[data-cue="2"] .cinema :is(video,.intro-still){object-position:85% 50%}
+ .intro[data-cue="3"] .cinema :is(video,.intro-still){object-position:85% 50%}
 }
 
 
@@ -2402,11 +2402,11 @@ a:active,button:active{transition:none}
 .catalog .piece .shot-buds img{object-position:50% 50%}
 .catalog .piece .shot-1213 img:nth-child(2){object-position:50% 30%}
 .catalog .piece .shot-black-horse img{object-position:45% center}
-#catalog .piece-black-horse:not([hidden]){display:grid;grid-template-columns:57% minmax(0,1fr);align-items:center;gap:5%;padding-top:clamp(34px,3.8vw,72px);border-top:1px solid var(--line)}
-#catalog .piece-black-horse .overview{margin:0}
-#catalog .piece-black-horse .frame{height:auto;aspect-ratio:1.92}
-#catalog .piece-black-horse .overview h3{font-size:clamp(33px,4vw,70px)}
-#catalog .piece-black-horse .case-ways{margin-top:7px}
+#catalog[data-selected="music"] .piece-black-horse:not([hidden]){display:grid;grid-template-columns:57% minmax(0,1fr);align-items:center;gap:5%;padding-top:clamp(34px,3.8vw,72px);border-top:1px solid var(--line)}
+#catalog[data-selected="music"] .piece-black-horse .overview{margin:0}
+#catalog[data-selected="music"] .piece-black-horse .frame{height:auto;aspect-ratio:1.92}
+#catalog[data-selected="music"] .piece-black-horse .overview h3{font-size:clamp(33px,4vw,70px)}
+#catalog[data-selected="music"] .piece-black-horse .case-ways{margin-top:7px}
 .cvbody .otherwork .conceptcv{grid-template-columns:repeat(3,minmax(0,1fr))}
 .cvbody .otherwork .conceptcv .cv-item:nth-child(2) img{object-position:center}
 .cvbody .otherwork .conceptcv .cv-item:first-child img{object-position:86% center}
@@ -2430,24 +2430,24 @@ a:active,button:active{transition:none}
  .catalog .piece .overview p{font-size:16px}
 }
 @media(min-width:701px) and (max-width:900px){
- .catalog .piece:not(.piece-black-horse){grid-column:span 6}
+ .catalog .piece{grid-column:span 6}
  .catalog{--tile-height:31.5vw}
  .catalog .piece .case-ways{gap:0 14px}
  .catalog .case-ways a{gap:6px}
  .catalog .piece .overview .tag{font-size:11.5px}
- #catalog .piece-black-horse:not([hidden]){grid-template-columns:52% minmax(0,1fr);gap:4%}
- #catalog .piece-black-horse .frame{aspect-ratio:1.36}
- #catalog .piece-black-horse .overview h3{font-size:clamp(27px,3.6vw,33px)}
+ #catalog[data-selected="music"] .piece-black-horse:not([hidden]){grid-template-columns:52% minmax(0,1fr);gap:4%}
+ #catalog[data-selected="music"] .piece-black-horse .frame{aspect-ratio:1.36}
+ #catalog[data-selected="music"] .piece-black-horse .overview h3{font-size:clamp(27px,3.6vw,33px)}
 }
 @media(max-width:700px){
  .genres .genre{font-size:clamp(13px,3.7vw,17px);gap:4px;min-height:44px}
  .genres .genre sup{font-size:10px}
  .catalog .piece .overview p{margin-bottom:6px}
- #catalog .piece-black-horse:not([hidden]){display:flex;align-items:stretch;gap:0;border:0;padding:0}
- #catalog .piece-black-horse .overview{margin-top:18px}
- #catalog .piece-black-horse .frame{aspect-ratio:1.68}
- #catalog .piece-black-horse .overview h3{font-size:clamp(25px,6.45vw,37px)}
- #catalog .piece-black-horse .case-ways{margin-top:0}
+ #catalog[data-selected="music"] .piece-black-horse:not([hidden]){display:flex;align-items:stretch;gap:0;border:0;padding:0}
+ #catalog[data-selected="music"] .piece-black-horse .overview{margin-top:18px}
+ #catalog[data-selected="music"] .piece-black-horse .frame{aspect-ratio:1.68}
+ #catalog[data-selected="music"] .piece-black-horse .overview h3{font-size:clamp(25px,6.45vw,37px)}
+ #catalog[data-selected="music"] .piece-black-horse .case-ways{margin-top:0}
  .catalog .piece .case-ways{gap:0 19px}
  .catalog .piece .case-ways a{font-size:15px}
  .catalog .piece-buds .frame,.catalog .piece-eternel .frame{aspect-ratio:1.46}
@@ -2611,4 +2611,37 @@ a:active,button:active{transition:none}
  .p-index .showing-reel .reelnav[data-follow]:not([hidden]){border:0}
  .p-index .showing-reel .reelnav[data-follow] .fromreel{min-width:max-content}
  .p-index .showing-reel #legend:has(.download){gap:18px}
+}
+
+/* Director's reel and work index */
+.intro .cinema video{background:#090a0a}
+.intro[data-cue="0"] .cinema :is(video,.intro-still){object-position:72% 45%}
+.intro[data-cue="2"] .cinema :is(video,.intro-still){object-position:48% 50%}
+.intro[data-cue="3"] .cinema :is(video,.intro-still){object-position:61% 50%}
+#catalog .piece-gs:not([hidden]){display:flex;flex-direction:column;align-self:stretch;background:transparent;gap:0;grid-column:span 6}
+#catalog .piece-gs .frame{height:var(--tile-height);aspect-ratio:auto}
+#catalog .piece-gs .overview{margin-top:22px;padding:0}
+#catalog .piece-gs .overview p{color:var(--sub)}
+#catalog .piece-gs .case-ways{margin-top:auto}
+#catalog .piece-gs :is(.tag,.case-go,.textlink .icon){color:var(--lime)}
+#catalog .piece-black-horse .shot-black-horse img{object-position:49% 52%}
+#catalog[data-selected="music"] .piece-black-horse:not([hidden]){grid-column:1/-1;border:0;padding:0}
+#offer-ads .compact img{object-position:50% 49%}
+#offer-tour .compact img{object-position:49% 50%}
+#offer-shoot .samples{margin-top:15px}
+@media(min-width:701px){
+ .intro[data-cue="3"] .cinema:before{background:linear-gradient(180deg,#0009,transparent 23%),linear-gradient(90deg,rgba(9,10,10,.78) 27%,rgba(9,10,10,.56) 46%,transparent 73%)}
+ #catalog:not([data-selected="music"]) .piece-black-horse .frame{height:var(--tile-height);aspect-ratio:auto}
+}
+@media(max-width:700px){
+ #catalog .piece-gs:not([hidden]){grid-column:1}
+ #catalog .piece-gs .frame{height:auto;aspect-ratio:1.55}
+ #catalog .piece-gs .overview{margin-top:18px}
+ .intro[data-cue="0"] .cinema :is(video,.intro-still){object-position:50% 31%}
+ .intro[data-cue="3"] .cinema :is(video,.intro-still){object-position:50% 40%;top:0;height:100%;mask-image:none}
+ .intro .current{gap:9px}
+}
+@media(max-width:375px){
+ .intro .current #number{font-size:11px;letter-spacing:-.05em}
+ .intro .current .now{font-size:14px}
 }
