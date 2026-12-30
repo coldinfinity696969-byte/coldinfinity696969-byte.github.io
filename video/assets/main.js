@@ -24,33 +24,33 @@ const projectSets={
  "featured": [
   "black-horse",
   "sos",
-  "agro-master",
+  "jacto",
   "bad-timur",
-  "elmars",
+  "1213",
   "buds"
  ],
  "brand": [
   "sos",
-  "agro-master",
-  "buds",
   "jacto",
+  "buds",
+  "agro-master",
   "eternel",
   "gs"
  ],
  "music": [
   "black-horse",
-  "elmars",
-  "1213"
+  "1213",
+  "elmars"
  ],
  "all": [
   "black-horse",
   "sos",
-  "agro-master",
-  "bad-timur",
-  "elmars",
-  "buds",
-  "1213",
   "jacto",
+  "bad-timur",
+  "1213",
+  "buds",
+  "agro-master",
+  "elmars",
   "eternel",
   "gs"
  ]
@@ -506,7 +506,7 @@ function installBrief(){
  // A specific case keeps its more precise subject (e.g. a tour rather than a product ad).
  const current=new URL(source.href).searchParams.get('text');
  const notes=new Map();
- const names={elmars:'Клип для Reels',sos:'Видеотур для презентации',hockey:'Репортаж с мероприятия',
+ const names={elmars:'Клип для Reels',sos:'Видеотур для презентации',hockey:'Монтаж репортажа',
    buds:'3D-ролик для товара','1213':'Клип с аватаром','agro-master':'Видео о технике',jacto:'Реклама техники'};
  const slug=location.pathname.split('/').pop().replace(/\.html$/,'');
  if(names[slug]){
@@ -516,14 +516,14 @@ function installBrief(){
  const prompts={
    project:'Что хотите показать, кому и к какой дате? Можно прислать ссылку.',
    tour:'Что за объект? Есть ли план, эскизы или рендеры? Кому покажете видео?',
-   shoot:'Какую технику снимаем, где она находится и что важно показать?',
+   shoot:'Какие записи уже есть? Что из них нужно собрать и к какой дате?',
    series:'Кто ваши зрители? О чём хочется говорить с ними и как часто?',
    ads:'Что рекламируем, где выйдет ролик и к какой дате он нужен?',
-   clip:'Какой трек, в чём идея клипа и когда релиз?'
+   clip:'О чём фильм или клип? Можно прислать демо трека, сценарий или пару строк о сюжете.'
  };
- const special={gs:'Пришлите ссылку на проект и напишите, для каких площадок нужно оформление.',elmars:'Пришлите ссылку на трек, город съёмки и дату релиза.',sos:'Что за объект, для кого презентация и к какой дате она нужна?',
+ const special={gs:'Пришлите ссылку на проект и напишите, для каких площадок нужно оформление.',elmars:'Пришлите трек, идею для клипа и дату релиза.',sos:'Что за объект, для кого презентация и к какой дате она нужна?',
 
-  hockey:'Какое мероприятие, в каком городе и когда нужен ролик?'};
+  hockey:'Какие записи с мероприятия у вас есть и когда нужен ролик?'};
 
  let lastTrigger=null,previous='',fromPage='',fromKind='';
  const message=()=>{
@@ -991,7 +991,7 @@ function showFilm(a){
   download.href=full;
   download.download=a.dataset.mobile?'Nikita-Ulyanov-Video-'+(vertical?'9x16':'16x9')+'.mp4':'Nikita-Ulyanov-Showreel.mp4';
   download.className='download';
-  download.textContent='Скачать шоурил';download.append(one('.i-download').cloneNode(true));legend.append(download);
+  download.textContent='Скачать шоурил';download.insertAdjacentHTML('beforeend',"<svg class=\"icon i-download\" width=\"22\" height=\"22\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M12 2v13M6 9l6 6 6-6M3 16v5h18v-5\"/></svg>");legend.append(download);
  }
  movie.play().catch(()=>{});
 }
